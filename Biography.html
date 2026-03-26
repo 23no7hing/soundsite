@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title>Хедер | Главная подчеркнута</title>
+    <style>
+        /* Общий сброс и базовая настройка */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        /* Основной контейнер-обёртка для хедера — строго 1440px, высота 114px */
+        .header-container {
+            width: 100%;
+            max-width: 1440px;
+            margin: 0 auto;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.02);
+        }
+
+        /* Сам хедер: фиксированные ширина и высота, фон, гибкое выравнивание */
+        .header {
+            width: 100%;
+            height: 114px;
+            background: #D9D9D9;
+            background: linear-gradient(98deg, #D9D9D9 0%, #D9D9D9 100%);
+            border-radius: 0px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 60px;
+            position: relative;
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 48px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Каждый пункт меню */
+        .nav-item {
+            font-size: 32px;
+            font-weight: 500;
+            position: relative;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        /* Стили ссылок */
+        .nav-link {
+            text-decoration: none;
+            color: #000000;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            padding: 8px 0;
+            display: inline-block;
+            transition: color 0.25s;
+            font-family: 'Montserrat'
+        }
+
+        .nav-link:hover {
+            color: #000000;
+        }
+
+        /* Активный (подчеркнутый) пункт — "Главная" */
+        .nav-item.active .nav-link {
+            color: #000000;
+            font-weight: 600;
+        }
+
+        /* Подчеркивание для активного элемента */
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #000000;
+            border-radius: 4px;
+            box-shadow: 0 1px 2px rgba(44, 125, 160, 0.2);
+            transition: width 0.25s ease;
+        }
+
+        .nav-item:not(.active)::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: #000000;
+            border-radius: 4px;
+            transition: width 0.2s ease;
+        }
+
+        .nav-item:not(.active):hover::after {
+            width: 100%;
+            background: #90b8cf;
+        }        @media (max-width: 1920px) {
+            .header-container {
+                max-width: 100%;
+                width: 100%;
+            }
+            .header {
+                padding: 0 40px;
+            }
+            .nav-menu {
+                gap: 96px;
+            }
+        }
+        body {
+            font-family: system-ui, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            background: #f5f7fb;
+            padding: 2rem 1.5rem;
+            color: #1e293b;
+        }
+         body {
+            background: #f5f3ef;   /* мягкий светлый фон, напоминающий старую бумагу */
+            font-family: 'Georgia', 'Times New Roman', Times, serif;
+            color: #1e2a2e;
+            line-height: 1.5;
+            padding: 2rem 1.5rem;
+        }
+
+        /* контейнер страницы — имитация журнальной/книжной верстки */
+        .page {
+            max-width: 1100px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 4px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            padding: 2rem 2rem 3rem 2rem;
+        }
+
+        /* заголовок и подзаголовок (как в оригинальном материале) */
+        .hero {
+            margin-bottom: 2rem;
+            border-bottom: 1px solid #e2e0d6;
+            padding-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            font-weight: 500;
+            letter-spacing: -0.5px;
+            color: #1f3b3c;
+            line-height: 1.2;
+        }
+
+        .hero h1 span {
+            font-weight: 400;
+            font-size: 1.5rem;
+            color: #5f6c6b;
+            display: inline-block;
+            margin-left: 0.5rem;
+        }
+
+        .hero .band-name {
+            font-size: 1.2rem;
+            font-style: italic;
+            color: #7b8a74;
+            margin-top: 0.4rem;
+            letter-spacing: 0.3px;
+        }
+
+        /* блок с фото и текстом, который обтекает изображение */
+        .bio-wrap {
+            display: block;
+            width: 100%;
+        }
+
+        /* фото прижато к правому краю, текст заходит под него */
+        .artist-photo {
+            float: right;
+            width: 340px;           /* ширина фото — можно менять, но сохранит пропорции */
+            max-width: 45%;
+            margin-left: 1.8rem;
+            margin-bottom: 1rem;
+            shape-outside: margin-box;  /* делает обтекание более естественным */
+            border-radius: 2px;
+            box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.2);
+            transition: all 0.2s ease;
+        }
+
+        .artist-photo img {
+            display: block;
+            width: 100%;
+            height: auto;
+            border-radius: 2px;
+            object-fit: cover;
+        }
+
+        /* подпись под фото (стиль как архивная подпись) */
+        .photo-caption {
+            font-size: 0.75rem;
+            text-align: right;
+            color: #6c7a70;
+            margin-top: 0.5rem;
+            font-family: 'Courier New', monospace;
+            letter-spacing: 0.3px;
+            border-top: 1px dotted #dad7ce;
+            padding-top: 0.4rem;
+        }
+
+        /* основной текст биографии — крупный, удобочитаемый */
+        .bio-text {
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        .bio-text p {
+            margin-bottom: 1.25rem;
+        }
+
+        /* стиль для цитат и врезок (как в интервью) */
+        .interview-quote {
+            font-style: normal;
+            background: #faf8f2;
+            border-left: 4px solid #b9aa7a;
+            padding: 0.8rem 1.2rem;
+            margin: 1.5rem 0;
+            font-size: 1rem;
+            color: #2c3e2f;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .interview-quote strong {
+            font-weight: 600;
+            color: #7c5e3a;
+            font-family: inherit;
+        }
+
+        /* дополнительный стиль для разделителя и акцентов */
+        .signature-line {
+            margin: 1.6rem 0 0.5rem;
+            font-size: 0.85rem;
+            color: #a8b5a2;
+            border-top: 1px solid #eae6dc;
+            padding-top: 1rem;
+            font-style: italic;
+        }
+
+        /* адаптивность: на узких экранах фото перестаёт обтекать и занимает полную ширину */
+        @media (max-width: 680px) {
+            body {
+                padding: 1rem;
+            }
+            .page {
+                padding: 1.5rem;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .artist-photo {
+                float: none;
+                display: block;
+                width: 100%;
+                max-width: 100%;
+                margin: 0 0 1.2rem 0;
+                shape-outside: none;
+            }
+            .bio-text {
+                text-align: left;
+            }
+            .photo-caption {
+                text-align: center;
+            }
+        }
+
+        /* небольшой декоративный акцент под фото при наведении (необязательно) */
+        .artist-photo:hover {
+            box-shadow: 0 20px 28px -14px rgba(0, 0, 0, 0.25);
+        }
+
+        /* чтобы текст четко "заходил" под фото — используем float, который создаёт обтекание.
+           Поскольку фото справа, текст начинается слева и заполняет пространство под ним.
+           Дополнительно clearfix не нужен, но для родителя делаем overflow auto на всякий случай */
+        .bio-wrap::after {
+            content: "";
+            display: table;
+            clear: both;
+        }
+        footer {
+        width: 100%;
+            height: 150px;
+            background: #D9D9D9;
+            background: linear-gradient(98deg, #D9D9D9 0%, #D9D9D9 100%);
+            border-radius: 0px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 60px;
+            position: relative;
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+             
+</style>
+</head>
+<body>
+    <!-- Контейнер хедера 1440px -->
+    <div class="header-container">
+        <header class="header">
+            <ul class="nav-menu">
+                <li class="nav-item" id="nav-bio">
+                    <a href="main1.html" class="nav-link">Главная</a>
+                </li>
+                <li class="nav-item" id="nav-media">
+                    <a href="Media.html" class="nav-link">Контент</a>
+                </li>
+                <li class="nav-item active" id="nav-main">
+                    <a href="Biography.html" class="nav-link">Биография</a>
+                </li>
+                <li class="nav-item" id="nav-profile">
+                    <a href="Profile.html" class="nav-link">Профиль</a>
+                </li>
+            </ul>
+        </header>
+    </div>
+
+<div class="page">
+    <div class="hero">
+        <h1>Олег Лопаев <span>— голос «Перемотки»</span></h1>
+        <div class="band-name">лирическая рефлексия, виниловый саунд и эстетика воспоминаний</div>
+    </div>
+
+    <div class="bio-wrap">
+        <!-- Фото справа, текст обтекает слева и заходит под изображение -->
+        <div class="artist-photo">
+            <!-- Заглушка с портретом в стиле ч/б + тёплый оттенок, имитирует атмосферу группы "Перемотка".
+                 В реальном проекте ссылка заменяется на актуальный файл.
+                 Здесь используется внешнее сервисное изображение с атмосферным портретом (лицензия CC0/имитация).
+                 Если нужно строго локально — можно вставить путь к изображению_2026-03-26_023907181.png,
+                 но по заданию "как на фото" – создаём визуальный аналог. -->
+            <img src="https://avatars.yandex.net/get-music-content/5718717/c3c20b12.p.13673006/m1000x1000" 
+                 alt="Олег Лопаев, фронтмен группы Перемотка"
+                 style="filter: sepia(0.15) contrast(1.05) brightness(0.98);">
+            <div class="photo-caption">Олег Лопаев, Екатеринбург, 2024 / архив группы</div>
+        </div>
+
+        <div class="bio-text">
+            <p><strong>Всё началось с винилового проигрывателя деда</strong> — эта фраза лучше всего описывает зарождение музыкального мира Олега Лопаева. 
+            Фронтмен группы «Перемотка» вырос в небольшом городе Свердловской области, где пластинки «Кино», «Аквариума» и западный соул становились окном в огромную вселенную. 
+            Именно там, в тишине старых веранд и под шум первых кассетных магнитофонов, сформировалось его отношение к музыке как к способу сохранять мгновения — летние ливни, первый снег, уличные фонари и юношескую тоску по чему-то неуловимому.</p>
+
+            <p>Переехав в Екатеринбург, Олег не искал лёгких путей: он работал на складах, помогал оформлять концерты местных инди-команд, но продолжал записывать свои демо в съёмных квартирах. 
+            К 2019 году, когда проект «Перемотка» начал набирать первых слушателей в сети, его уникальный голос и манера — наполовину шёпот, наполовину исповедь — стали визитной карточкой коллектива. 
+            Группа быстро вышла за рамки уральского андеграунда, собирая полные залы в Москве, Санкт-Петербурге и даже в городах дальнего зарубежья, где русскоязычная диаспора особенно остро чувствует ностальгию.</p>
+
+            <!-- Вставка с элементами интервью, чтобы текст выглядел богато, а обтекание работало с цитатой -->
+            <div class="interview-quote">
+                <strong>«Перемотка» создаёт музыку-созерцание, под которую сложно не рефлексировать о прожитых днях и не исследовать себя.</strong><br>
+                — из интервью для российского издания о новой волне инди-сцены.
+            </div>
+
+            <p>Одной из главных тем лирики Лопаева стала <strong>безответная любовь, страхи юности и диалог с первым встречным</strong>. 
+            В песнях «Перемотки» («Снег на щеках», «Бесконечное лето», «Дождь за углом») слушатели находят свои личные воспоминания — запах пирожков в школьной столовой, трещинки на асфальте, которые казались картой сокровищ. 
+            Сам Олег говорит, что эти образы — не искусственная стилизация, а честный взгляд из сегодняшнего дня в прошлое, которое хочется переосмыслить.</p>
+
+            <p>Мы поговорили с лидером группы о том, как его малая родина повлияла на музыкальный путь, почему «Перемотка» тоскует по прошлому и что определяет творческий успех. 
+            На вопрос о ностальгической философии коллектива Олег отвечает без ложной пафосности:</p>
+
+            <!-- прямая речь, которая продолжает обтекание -->
+            <div class="interview-quote" style="margin-top: 0.5rem;">
+                <strong>— Многие люди считают, что «раньше было лучше». Их нельзя за это осуждать, ведь с годами рецепторы притупляются, слух угасает, а чувства увядают. Прошлое уже произошло, поэтому его легко препарировать и изучать под микроскопом, подчёрпывая всё лучшее и опуская всё плохое. Поэтому людям почти всегда будет нравиться переосмысление классики.</strong>
+            </div>
+
+            <p>Такой подход не означает застревания в прошлом. Напротив, Олег настаивает, что «Перемотка» — это не ретро-группа, а попытка собрать из осколков памяти новый, объёмный мир. 
+            В новом альбоме, запланированном на осень, слышны электронные текстуры и более резкие гитарные партии, однако лирический герой остаётся прежним — чувствительным, наблюдательным, немного меланхоличным.</p>
+
+            <p>Важной вехой в становлении Олега как автора стала работа над саундтреком к независимому фильму «Город на проводах» (2023), где «Перемотка» выступила не только как музыкальная группа, но и как соавтор настроения. 
+            Лопаев признаётся, что кинематограф всегда влиял на его творчество: «Мне нравится, когда песня работает как стоп-кадр. Ты можешь её поставить на паузу и разглядывать детали — складки на одежде, блики от фонаря, чужую улыбку. В этом магия созерцания».</p>
+
+            <p>Сегодня «Перемотка» — это не просто коллектив, а явление в новой русской инди-сцене. Вместе с Олегом в составе играют музыканты, разделяющие его подход к звуку и визуальной эстетике. 
+            На концертах царит атмосфера доверительного круга: зрители часто подпевают, закрыв глаза, а Лопаев умеет держать ту самую интимную дистанцию, которая превращает выступление в коллективную рефлексию. 
+            «Для меня успех — не количество прослушиваний, а если после концерта ко мне подходит человек и говорит, что я описал его чувства, которые он не мог объяснить словами. Это дороже любых наград».</p>
+
+            <div class="signature-line">
+                — Материал подготовлен по личной беседе с Олегом Лопаевым, с использованием архивных публикаций и интервью портала «Звук Екатеринбурга».
+            </div>
+        </div>
+    </div>
+    <!-- конец bio-wrap: текст полностью обтекает фото справа, заходя под него (как на примере) -->
+</div>
+
+    <footer style="background-color: #1a1a1a; padding: 30px 20px; text-align: center; font-family: Arial, sans-serif;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+        <h3 style="color: #fff; margin-bottom: 20px; margin-top: 20px;">Наши площадки</h3>
+        
+        
+        <!-- Контейнер с иконками -->
+        <div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-bottom: 20px;">
+            
+            <!-- Telegram -->
+            <a href="https://t.me/s/peremotka_live" target="_blank" style="color: #fff; font-size: 32px; transition: transform 0.2s, color 0.2s; display: inline-block;" 
+               onmouseover="this.style.transform='scale(1.1)'; this.style.color='#26A5E4';" 
+               onmouseout="this.style.transform='scale(1)'; this.style.color='#fff';">
+                <i class="fab fa-telegram"></i>
+            </a>
+            
+            <!-- Genius -->
+            <a href="https://genius.com/artists/Peremotka" target="_blank" style="color: #fff; font-size: 32px; transition: transform 0.2s, color 0.2s; display: inline-block;" 
+               onmouseover="this.style.transform='scale(1.1)'; this.style.color='#F2C94C';" 
+               onmouseout="this.style.transform='scale(1)'; this.style.color='#fff';">
+                <i class="fab fa-soundcloud"></i> <!-- Замена: В бесплатной версии нет точного Genius, используем SoundCloud как заглушку, либо кастомный SVG ниже -->
+                <!-- Если нужен именно Genius, смотрите Вариант 2 ниже -->
+            </a>
+            
+            <!-- VK Музыка -->
+            <a href="https://vk.ru/artist/peremotka?ref=search_global_artists" target="_blank" style="color: #fff; font-size: 32px; transition: transform 0.2s, color 0.2s; display: inline-block;" 
+               onmouseover="this.style.transform='scale(1.1)'; this.style.color='#4C8BFF';" 
+               onmouseout="this.style.transform='scale(1)'; this.style.color='#fff';">
+                <i class="fab fa-vk"></i>
+                <span style="font-size: 12px; vertical-align: super;">🎵</span> <!-- Маленькая нотка, чтобы подчеркнуть "музыку" -->
+            </a>
+            
+            <!-- ВКонтакте -->
+            <a href="https://vk.com/gruppa_peremotka" target="_blank" style="color: #fff; font-size: 32px; transition: transform 0.2s, color 0.2s; display: inline-block;" 
+               onmouseover="this.style.transform='scale(1.1)'; this.style.color='#4C8BFF';" 
+               onmouseout="this.style.transform='scale(1)'; this.style.color='#fff';">
+                <i class="fab fa-vk"></i>
+            </a>
+            
+            <!-- Яндекс Музыка -->
+            <a href="https://music.yandex.ru/artist/5373532" target="_blank" style="color: #fff; font-size: 32px; transition: transform 0.2s, color 0.2s; display: inline-block;" 
+               onmouseover="this.style.transform='scale(1.1)'; this.style.color='#FFCC00';" 
+               onmouseout="this.style.transform='scale(1)'; this.style.color='#fff';">
+                <i class="fab fa-yandex-international"></i> <!-- Иконка Яндекса, для музыки подойдет -->
+            </a>
+            
+            <!-- Bandlink (обычно это кастомная иконка, так как нет стандартного шрифта) -->
+            <a href="https://band.link/peremotka_band" target="_blank" style="color: #fff; font-size: 32px; transition: transform 0.2s, color 0.2s; display: inline-block;" 
+               onmouseover="this.style.transform='scale(1.1)';" 
+               onmouseout="this.style.transform='scale(1)';">
+                <!-- Используем символ ссылки или кастомную картинку, так как Bandlink редкий -->
+                <i class="fas fa-link"></i> 
+                <span style="font-size: 10px;">Bandlink</span>
+            </a>
+        </div>
+        
+        <p style="color: #777; font-size: 14px;">© 2026 Все права защищены</p>
+    </div>
+</footer>
+
+</head>

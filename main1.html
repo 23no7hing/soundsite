@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title>Хедер | Главная подчеркнута</title>
+    <style>
+        /* Общий сброс и базовая настройка */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Тело страницы для центрирования хедера и фонового контекста */
+        body {
+            background: linear-gradient(145deg, #e9f0f5 0%, #d9e2ec 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: 'Segoe UI', 'Roboto', 'Inter', system-ui, -apple-system, 'Helvetica Neue', sans-serif;
+            background-image: url('https://e.snmc.io/i/1200/s/e5cfa946ca807f05686b2ab9392c3150/11162258');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            min-height: 100vh;
+        }
+
+        /* Основной контейнер-обёртка для хедера — строго 1440px, высота 114px */
+        .header-container {
+            width: 100%;
+            max-width: 1440px;
+            margin: 0 auto;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.02);
+        }
+
+        /* Сам хедер: фиксированные ширина и высота, фон, гибкое выравнивание */
+        .header {
+            width: 100%;
+            height: 114px;
+            background: #D9D9D9;
+            background: linear-gradient(98deg, #D9D9D9 0%, #D9D9D9 100%);
+            border-radius: 0px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 60px;
+            position: relative;
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+        
+        /* Навигационное меню (список) */
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 48px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Каждый пункт меню */
+        .nav-item {
+            font-size: 32px;
+            font-weight: 500;
+            position: relative;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        /* Стили ссылок */
+        .nav-link {
+            text-decoration: none;
+            color: #000000;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            padding: 8px 0;
+            display: inline-block;
+            transition: color 0.25s;
+            font-family: 'Montserrat'
+        }
+
+        .nav-link:hover {
+            color: #000000;
+        }
+
+        /* Активный (подчеркнутый) пункт — "Главная" */
+        .nav-item.active .nav-link {
+            color: #000000;
+            font-weight: 600;
+        }
+
+        /* Подчеркивание для активного элемента */
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #000000;
+            border-radius: 4px;
+            box-shadow: 0 1px 2px rgba(44, 125, 160, 0.2);
+            transition: width 0.25s ease;
+        }
+
+        .nav-item:not(.active)::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: #000000;
+            border-radius: 4px;
+            transition: width 0.2s ease;
+        }
+
+        .nav-item:not(.active):hover::after {
+            width: 100%;
+            background: #90b8cf;
+        }
+
+        @media (max-width: 1920px) {
+            .header-container {
+                max-width: 100%;
+                width: 100%;
+            }
+            .header {
+                padding: 0 40px;
+            }
+            .nav-menu {
+                gap: 96px;
+            }
+        }
+
+        @media (max-width: 920px) {
+            .header {
+                padding: 0 28px;
+            }
+            .nav-menu {
+                gap: 28px;
+            }
+            .nav-item {
+                font-size: 16px;
+            }
+        }
+
+        @media (max-width: 720px) {
+            .header {
+                height: auto;
+                min-height: 114px;
+                flex-wrap: wrap;
+                padding: 16px 24px;
+                gap: 16px;
+            }
+            .nav-menu {
+                order: 2;
+                width: 100%;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 24px;
+                position: static;
+                transform: none;
+            }
+            .nav-item.active::after {
+                bottom: -2px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .nav-menu {
+                gap: 20px;
+            }
+            .nav-link {
+                font-size: 15px;
+            }
+        }
+
+        /* ========== ОСНОВНОЙ КОНТЕНТ ========== */
+        main {
+            max-width: 1200px;
+            width: 100%;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        .photo-block {
+            flex: 0 0 662px;
+            width: 662px;
+            gap: 500px;
+            margin-left: 175px;
+        }
+
+        .side-photo {
+            width: 100%;
+            height: 374px;
+            object-fit: cover;
+            display: block;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .text-block {
+            flex: 1;
+            height: 374px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            overflow-y: auto;
+            padding: 20px 0;
+            font-family: 'Montseratt'; 
+        }
+
+        .text-block h2 {
+            font-size: 28px;
+            margin-bottom: 20px;
+            color: #1a4b6e;
+            font-family: 'Montserrat';
+        }
+
+        .text-block p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        .text-left {
+            flex: 1;
+            padding: 20px;
+            font-family: 'Montserrat';
+            font-size: 28px;
+        }
+
+        .text-left h2 {
+            font-size: 32px;
+            margin-bottom: 20px;
+            color: #1a4b6e;
+        }
+
+        .text-left p {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+
+        .photo-right {
+            flex: 0 0 590px;
+            width: 590px;
+        }
+
+        .section-photo {
+            width: 100%;
+            height: 359px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ТРЕТЬЯ СЕКЦИЯ: фото 651x434 + панель администратора (что пишет админ) */
+        .third-section .admin-panel {
+    flex: 1;
+    padding: 20px;
+}
+
+        .photo-large-block {
+            flex: 0 0 651px;
+            width: 651px;
+        }
+
+        .large-photo {
+            width: 100%;
+            height: 434px;
+            object-fit: cover;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Панель администратора — показывает то, что пишет админ, а не просто поле */
+        .admin-panel {
+            flex: 1;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 28px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .admin-panel h3 {
+            font-size: 24px;
+            color: #1a4b6e;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .concert-form {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 14px;
+        }
+
+        .form-group input {
+            padding: 12px 16px;
+            border: 2px solid #e0e8ef;
+            border-radius: 12px;
+            font-size: 15px;
+            transition: all 0.3s;
+            font-family: inherit;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #2c7da0;
+            box-shadow: 0 0 0 3px rgba(44, 125, 160, 0.1);
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #2c7da0, #1a5a7a);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            margin-top: 10px;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(44, 125, 160, 0.3);
+        }
+
+        .submit-btn:active {
+            transform: translateY(0);
+        }
+
+        /* Список концертов — именно то, что пишет админ */
+        .concerts-list {
+            margin-top: 20px;
+            border-top: 2px solid #eef2f7;
+            padding-top: 20px;
+        }
+
+        .concerts-list h4 {
+            font-size: 18px;
+            color: #1a4b6e;
+            margin-bottom: 15px;
+        }
+
+        #concertsList {
+            list-style: none;
+            padding: 0;
+            max-height: 280px;
+            overflow-y: auto;
+        }
+
+        #concertsList li {
+            background: #f8fafc;
+            padding: 12px;
+            margin-bottom: 10px;
+            border-radius: 10px;
+            border-left: 4px solid #2c7da0;
+            font-size: 14px;
+        }
+
+        #concertsList li strong {
+            color: #1a4b6e;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        #concertsList li .concert-details {
+            display: block;
+            font-size: 12px;
+            color: #5d7180;
+            margin-top: 5px;
+        }
+
+        #concertsList li a {
+            color: #2c7da0;
+            text-decoration: none;
+            word-break: break-all;
+        }
+
+        #concertsList li a:hover {
+            text-decoration: underline;
+        }
+
+        .empty-message {
+            text-align: center;
+            color: #95a5a6;
+            font-style: italic;
+            border-left-color: #bdc3c7 !important;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1100px) {
+            .first-section,
+            .second-section,
+            .third-section {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .photo-block,
+            .photo-right,
+            .photo-large-block {
+                flex: 0 0 auto;
+                width: 100%;
+                max-width: 662px;
+            }
+            
+            .photo-right {
+                max-width: 590px;
+            }
+            
+            .photo-large-block {
+                max-width: 651px;
+            }
+            
+            .text-block,
+            .text-left,
+            .admin-panel {
+                width: 100%;
+            }
+            
+            .text-block {
+                height: auto;
+                min-height: 374px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .side-photo,
+            .section-photo,
+            .large-photo {
+                height: auto;
+                max-height: 374px;
+                object-fit: cover;
+            }
+            
+            .section-photo {
+                max-height: 359px;
+            }
+            
+            .large-photo {
+                max-height: 434px;
+            }
+        }
+        .content-backdrop {
+    background: #D9D9D9;
+    border-radius: 48px 48px 48px 48px;
+    padding: 48px 40px;
+    margin-left: auto;
+    max-width: 1300px;
+    width: 100%;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(2px);
+    display: block;
+    margin-right: auto;
+}
+
+/* Адаптация для мобильных */
+@media (max-width: 768px) {
+    .content-backdrop {
+        padding: 30px 20px;
+        border-radius: 32px;
+        margin: 20px auto;
+    }
+}
+/* Разворачиваем первую секцию: фото слева, текст справа */
+.first-section.reverse {
+    flex-direction: row;
+}
+
+/* Для мобильных - возвращаем колонку */
+@media (max-width: 1100px) {
+    .first-section.reverse {
+        flex-direction: column;
+    }
+}
+
+        footer {
+        width: 100%;
+            height: 150px;
+            background: #D9D9D9;
+            background: linear-gradient(98deg, #D9D9D9 0%, #D9D9D9 100%);
+            border-radius: 0px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 60px;
+            position: relative;
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+    </style>
+</head>
+<body>
+    <!-- Контейнер хедера 1440px -->
+    <div class="header-container">
+        <header class="header">
+            <ul class="nav-menu">
+                <li class="nav-item active" id="nav-main">
+                    <a href="main1.html" class="nav-link">Главная</a>
+                </li>
+                <li class="nav-item" id="nav-media">
+                    <a href="Media.html" class="nav-link">Контент</a>
+                </li>
+                <li class="nav-item" id="nav-bio">
+                    <a href="Biography.html" class="nav-link">Биография</a>
+                </li>
+                <li class="nav-item" id="nav-profile">
+                    <a href="Profile.html" class="nav-link">Профиль</a>
+                </li>
+            </ul>
+        </header>
+    </div>
+
+    <!-- Основной контент: порядок исправлен -->
+    <main>
+        <div class="content-backdrop">
+            <div class="photo-block">
+                <img src="https://avatars.yandex.net/get-music-content/5576540/0691ce6d.p.5373532/m1000x1000" class="side-photo" alt="Группа Перемотка">
+            </div>
+            <div class="text-left">
+                <h2>Перемотка</h2>
+                <p> Перемотка - Российская рок-группа, основанная в 2015 году в Екатеринбурге. Исполняет преимущественно в жанрах пост-панка, пост-рока и нью-вейва, очень быстро стала популярной среди поклонников новой волны в русской музыке. Стоит также отметить, что творчество группы было упомянуто в журнале Rolling Stone, а в 2021 году особую популярность принесла композиция «Как тебя покорить?»</p>
+                <p>Группа выпустила несколько EP и полноформатных альбомов, активно гастролирует по России и странам СНГ. Их музыка сочетает меланхоличные тексты, атмосферные гитарные партии и электронные элементы, что делает звучание узнаваемым и глубоким.</p>
+            </div>
+        </div>
+
+        <!-- 2-ая секция: текст слева, фото справа 590x359 -->
+        <div class="content-backdrop">
+            <div class="photo-block">
+                <img src="https://static.tildacdn.com/tild6133-3336-4637-b636-636638663837/_DSF5115.jpg" class="section-photo">
+            </div>
+            <div class="text-left">
+                <h2>История и влияние</h2>
+                <p> Коллектив быстро завоевал признание слушателей благодаря искренним текстам и уникальному звучанию. Их творчество нашло отклик у аудитории, ценящей пост-панк возрождение и новые смыслы в русскоязычной музыке.</p>
+                <p>Концерты "Перемотки" отличаются особой атмосферой: от камерных клубов до крупных фестивалей, группа неизменно собирает полные залы. Музыканты экспериментируют со звуком, сохраняя при этом фирменный стиль, который полюбился тысячам слушателей.</p>
+                <p>В 2023 году группа представила новый альбом, который получил высокие оценки музыкальных критиков и укрепил позиции коллектива как одного из лидеров новой волны русского рока.</p>
+            </div>
+        </div>
+
+        <!-- 3-я секция: фото 651x434 + панель администратора (то что пишет админ) -->
+        <div class="content-backdrop">
+            <div class="photo-block">
+                <img src="https://images.upupupmusic.com/artists/308138/jJM0Cu4xp/600.jpg" class="section-photo">
+            </div>
+            <div class="text-left">
+                <h2>Cостав группы и название</h2>
+                <p> Состав группы: Олег Лопаев — вокал, Геннадий Волгарев — гитара, Никита Мухлынин — гитара. </p>
+                <p>Изначально «Перемотка» исполняла композиции других коллективов, но позже стала писать собственную музыку. </p>
+                <p>Название группы связано с одноимённым фильмом, где герои берут обычные вещи и переделывают их на свой лад.</p>
+            </div>
+        </div>
+                <div class="admin-panel">
+                    <h3>Управление концертами</h3>
+                    <form class="concert-form" id="concertForm">
+                        <div class="form-group">
+                            <label for="concertName">Название концерта:</label>
+                            <input type="text" id="concertName" placeholder="Например: 'Перемотка | Тур 2024'" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="concertDate">Дата проведения:</label>
+                            <input type="date" id="concertDate" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="concertPlace">Место проведения:</label>
+                            <input type="text" id="concertPlace" placeholder="Город, площадка" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="ticketLink">Ссылка на билеты:</label>
+                            <input type="url" id="ticketLink" placeholder="https://example.com/tickets" required>
+                        </div>
+                        <button type="submit" class="submit-btn">➕ Добавить концерт</button>
+                    </form>
+                    
+                    <!-- Список добавленных концертов — здесь отображается то, что пишет админ -->
+                    <div class="concerts-list">
+                        <h4>📅 Афиша концертов:</h4>
+                        <ul id="concertsList">
+                            <li class="empty-message">Нет предстоящих концертов. Добавьте первый концерт выше!</li>
+                        </ul>
+                    </div>
+            </div>
+        </div>
+    </main>
+
+    <footer style="background-color: #1a1a1a; padding: 30px 20px; text-align: center; font-family: Arial, sans-serif;">
+    <div style="max-width: 1200px; margin: 0 auto;">
+        <h3 style="color: #fff; margin-bottom: 20px; margin-top: 20px;">Наши площадки</h3>
+        
+        
+        <!-- Контейнер с иконками -->
+        <div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-bottom: 20px;">
+            
+            <!-- Telegram -->
+            <a href="https://t.me/s/peremotka_live" target="_blank" style="color: #fff; font-size: 32px; transition: transform 0.2s, color 0.2s; display: inline-block;" 
+               onmouseover="this.style.transform='scale(1.1)'; this.style.color='#26A5E4';" 
+               onmouseout="this.style.transform='scale(1)'; this.style.color='#fff';">
+                <i class="fab fa-telegram"></i>
+            </a>
+            
+            <!-- Genius -->
+            <a href="https://genius.com/artists/Peremotka" target="_blank" style="color: #fff; font-size: 32px; transition: transform 0.2s, color 0.2s; display: inline-block;" 
+               onmouseover="this.style.transform='scale(1.1)'; this.style.color='#F2C94C';" 
+               onmouseout="this.style.transform='scale(1)'; this.style.color='#fff';">
+                <i class="fab fa-soundcloud"></i> <!-- Замена: В бесплатной версии нет точного Genius, используем SoundCloud как заглушку, либо кастомный SVG ниже -->
+                <!-- Если нужен именно Genius, смотрите Вариант 2 ниже -->
+            </a>
+            
+            <!-- VK Музыка -->
+            <a href="https://vk.ru/artist/peremotka?ref=search_global_artists" target="_blank" style="color: #fff; font-size: 32px; transition: transform 0.2s, color 0.2s; display: inline-block;" 
+               onmouseover="this.style.transform='scale(1.1)'; this.style.color='#4C8BFF';" 
+               onmouseout="this.style.transform='scale(1)'; this.style.color='#fff';">
+                <i class="fab fa-vk"></i>
+                <span style="font-size: 12px; vertical-align: super;">🎵</span> <!-- Маленькая нотка, чтобы подчеркнуть "музыку" -->
+            </a>
+            
+            <!-- ВКонтакте -->
+            <a href="https://vk.com/gruppa_peremotka" target="_blank" style="color: #fff; font-size: 32px; transition: transform 0.2s, color 0.2s; display: inline-block;" 
+               onmouseover="this.style.transform='scale(1.1)'; this.style.color='#4C8BFF';" 
+               onmouseout="this.style.transform='scale(1)'; this.style.color='#fff';">
+                <i class="fab fa-vk"></i>
+            </a>
+            
+            <!-- Яндекс Музыка -->
+            <a href="https://music.yandex.ru/artist/5373532" target="_blank" style="color: #fff; font-size: 32px; transition: transform 0.2s, color 0.2s; display: inline-block;" 
+               onmouseover="this.style.transform='scale(1.1)'; this.style.color='#FFCC00';" 
+               onmouseout="this.style.transform='scale(1)'; this.style.color='#fff';">
+                <i class="fab fa-yandex-international"></i> <!-- Иконка Яндекса, для музыки подойдет -->
+            </a>
+            
+            <!-- Bandlink (обычно это кастомная иконка, так как нет стандартного шрифта) -->
+            <a href="https://band.link/peremotka_band" target="_blank" style="color: #fff; font-size: 32px; transition: transform 0.2s, color 0.2s; display: inline-block;" 
+               onmouseover="this.style.transform='scale(1.1)';" 
+               onmouseout="this.style.transform='scale(1)';">
+                <!-- Используем символ ссылки или кастомную картинку, так как Bandlink редкий -->
+                <i class="fas fa-link"></i> 
+                <span style="font-size: 10px;">Bandlink</span>
+            </a>
+        </div>
+        
+        <p style="color: #777; font-size: 14px;">© 2026 Все права защищены</p>
+    </div>
+</footer>
+
+    <script>
+        (function() {
+            // ----- Работа с меню (активный пункт "Главная" подчеркнут) -----
+            const navItems = document.querySelectorAll('.nav-item');
+            
+            function setActiveItem(activeElement) {
+                navItems.forEach(item => {
+                    item.classList.remove('active');
+                });
+                if (activeElement) {
+                    activeElement.classList.add('active');
+                }
+            }
+
+            // Обработчики кликов для демонстрации (без перезагрузки)
+            navItems.forEach(item => {
+                const link = item.querySelector('.nav-link');
+                if (link) {
+                    link.addEventListener('click', (e) => {
+                        e.preventDefault();
+                        setActiveItem(item);
+                        console.log(`Активный раздел: ${link.textContent.trim()}`);
+                    });
+                }
+            });
+
+            // Гарантия, что "Главная" активна при загрузке
+            const mainNavItem = document.getElementById('nav-main');
+            if (mainNavItem && !mainNavItem.classList.contains('active')) {
+                setActiveItem(mainNavItem);
+            }
+
+            // ----- Логика панели администратора (концерты) -----
+            // Хранилище концертов (в памяти)
+            let concerts = [];
+
+            // Элементы DOM
+            const form = document.getElementById('concertForm');
+            const nameInput = document.getElementById('concertName');
+            const dateInput = document.getElementById('concertDate');
+            const placeInput = document.getElementById('concertPlace');
+            const linkInput = document.getElementById('ticketLink');
+            const concertsListEl = document.getElementById('concertsList');
+
+            // Функция отрисовки списка концертов (то, что добавил админ)
+            function renderConcerts() {
+                if (!concertsListEl) return;
+                
+                if (concerts.length === 0) {
+                    concertsListEl.innerHTML = '<li class="empty-message">📭 Нет добавленных концертов. Заполните форму выше!</li>';
+                    return;
+                }
+                
+                // Сортируем концерты по дате (новые выше, но для удобства — по возрастанию даты)
+                const sorted = [...concerts].sort((a, b) => new Date(a.date) - new Date(b.date));
+                
+                concertsListEl.innerHTML = '';
+                sorted.forEach(concert => {
+                    const li = document.createElement('li');
+                    // Форматируем дату для читаемого вида
+                    let formattedDate = concert.date;
+                    if (concert.date) {
+                        const dateObj = new Date(concert.date);
+                        if (!isNaN(dateObj.getTime())) {
+                            formattedDate = dateObj.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' });
+                        }
+                    }
+                    
+                    li.innerHTML = `
+                        <strong>🎸 ${escapeHtml(concert.name)}</strong>
+                        <span class="concert-details">📅 ${escapeHtml(formattedDate)} &nbsp;|&nbsp; 📍 ${escapeHtml(concert.place)}</span>
+                        <span class="concert-details">🎟️ <a href="${escapeHtml(concert.link)}" target="_blank" rel="noopener noreferrer">Купить билеты</a></span>
+                    `;
+                    concertsListEl.appendChild(li);
+                });
+            }
+            
+            // Простая защита от XSS
+            function escapeHtml(str) {
+                if (!str) return '';
+                return str.replace(/[&<>]/g, function(m) {
+                    if (m === '&') return '&amp;';
+                    if (m === '<') return '&lt;';
+                    if (m === '>') return '&gt;';
+                    return m;
+                }).replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]/g, function(c) {
+                    return c;
+                });
+            }
+            
+            // Добавление нового концерта из формы
+            function addConcert(event) {
+                event.preventDefault();
+                
+                // Получаем значения
+                const name = nameInput.value.trim();
+                const date = dateInput.value;
+                const place = placeInput.value.trim();
+                const link = linkInput.value.trim();
+                
+                // Валидация
+                if (!name) {
+                    alert('Пожалуйста, введите название концерта');
+                    nameInput.focus();
+                    return;
+                }
+                if (!date) {
+                    alert('Выберите дату концерта');
+                    dateInput.focus();
+                    return;
+                }
+                if (!place) {
+                    alert('Укажите место проведения');
+                    placeInput.focus();
+                    return;
+                }
+                if (!link) {
+                    alert('Введите ссылку на билеты');
+                    linkInput.focus();
+                    return;
+                }
+                
+                // Проверка URL (базовая)
+                let validLink = link;
+                if (!link.startsWith('http://') && !link.startsWith('https://')) {
+                    validLink = 'https://' + link;
+                }
+                
+                // Создаём объект концерта
+                const newConcert = {
+                    id: Date.now(),
+                    name: name,
+                    date: date,
+                    place: place,
+                    link: validLink
+                };
+                
+                concerts.push(newConcert);
+                renderConcerts();
+                
+                // Очищаем форму, но оставляем фокус на названии
+                nameInput.value = '';
+                dateInput.value = '';
+                placeInput.value = '';
+                linkInput.value = '';
+                
+                nameInput.focus();
+                
+                // Небольшой визуальный фидбек
+                const submitBtn = form.querySelector('.submit-btn');
+                const originalText = submitBtn.textContent;
+                submitBtn.textContent = '✓ Добавлено!';
+                setTimeout(() => {
+                    submitBtn.textContent = originalText;
+                }, 1500);
+                
+                console.log('Добавлен концерт:', newConcert);
+            }
+            
+            // Добавляем обработчик отправки формы
+            if (form) {
+                form.addEventListener('submit', addConcert);
+            }
+            if (concerts.length === 0) {
+                const demoConcerts = [
+                    {
+                        id: 1001,
+                        name: 'Перемотка | Летник',
+                        date: '29,30,31 мая',
+                        place: 'Москва, Ямское поле',
+                        link: 'https://widget.afisha.yandex.ru/w/events/807709?regionId=213&widgetName=w1&clientKey=bb40c7f4-11ee-4f00-9804-18ee56565c87&embed=true&lang=ru'
+                    },
+                    {
+                        id: 1002,
+                        name: 'Перемотка | Шевле',
+                        date: '2025-07-24',
+                        place: 'Чебоксары, Чуваш Керем (Малый Сундырь)',
+                        link: 'https://widget.afisha.yandex.ru/w/events/807932?regionId=45&widgetName=w2&clientKey=bb40c7f4-11ee-4f00-9804-18ee56565c87&embed=true&lang=ru'
+                    }
+                ];
+                concerts.push(...demoConcerts);
+                renderConcerts();
+            } else {
+                renderConcerts();
+            }
+        })();
+    </script>
+</body>
+</html>

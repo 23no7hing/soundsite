@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <title>Хедер | Главная подчеркнута</title>
+    <style>
+        /* Общий сброс и базовая настройка */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        /* Основной контейнер-обёртка для хедера — строго 1440px, высота 114px */
+        .header-container {
+            width: 100%;
+            max-width: 1440px;
+            margin: 0 auto;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.02);
+        }
+
+        /* Сам хедер: фиксированные ширина и высота, фон, гибкое выравнивание */
+        .header {
+            width: 100%;
+            height: 114px;
+            background: #D9D9D9;
+            background: linear-gradient(98deg, #D9D9D9 0%, #D9D9D9 100%);
+            border-radius: 0px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 60px;
+            position: relative;
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: 48px;
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        /* Каждый пункт меню */
+        .nav-item {
+            font-size: 32px;
+            font-weight: 500;
+            position: relative;
+            cursor: pointer;
+            transition: color 0.2s ease;
+        }
+
+        /* Стили ссылок */
+        .nav-link {
+            text-decoration: none;
+            color: #000000;
+            font-weight: 500;
+            letter-spacing: 0.01em;
+            padding: 8px 0;
+            display: inline-block;
+            transition: color 0.25s;
+            font-family: 'Montserrat'
+        }
+
+        .nav-link:hover {
+            color: #000000;
+        }
+
+        /* Активный (подчеркнутый) пункт — "Главная" */
+        .nav-item.active .nav-link {
+            color: #000000;
+            font-weight: 600;
+        }
+
+        /* Подчеркивание для активного элемента */
+        .nav-item.active::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: #000000;
+            border-radius: 4px;
+            box-shadow: 0 1px 2px rgba(44, 125, 160, 0.2);
+            transition: width 0.25s ease;
+        }
+
+        .nav-item:not(.active)::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0%;
+            height: 3px;
+            background: #000000;
+            border-radius: 4px;
+            transition: width 0.2s ease;
+        }
+
+        .nav-item:not(.active):hover::after {
+            width: 100%;
+            background: #90b8cf;
+        }        @media (max-width: 1920px) {
+            .header-container {
+                max-width: 100%;
+                width: 100%;
+            }
+            .header {
+                padding: 0 40px;
+            }
+            .nav-menu {
+                gap: 96px;
+            }
+        }
+        body {
+            font-family: system-ui, 'Segoe UI', 'Roboto', 'Helvetica Neue', sans-serif;
+            background: #f5f7fb;
+            padding: 2rem 1.5rem;
+            color: #1e293b;
+        }
+
+        .gallery-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: #ffffff;
+            border-radius: 2rem;
+            padding: 2rem 1.5rem;
+            box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Заголовок (опционально) */
+        .gallery-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-size: 1.8rem;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+            background: linear-gradient(135deg, #1e2b3c, #2c4c6e);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+
+        /* Сетка для первых двух рядов: ровно 4 колонки */
+        .row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.8rem;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Третий ряд: центрирование двух карточек без ограничения размера */
+        .row-third {
+            display: flex;
+            justify-content: center;
+            gap: 1.8rem;
+            flex-wrap: wrap;
+            margin-bottom: 0;
+        }
+
+        /* Базовая карточка — гибкая, не ограничена по высоте */
+        .photo-card {
+            background: #ffffff;
+            border-radius: 1.5rem;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.02);
+            transition: all 0.25s ease;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            border: 1px solid #eef2f6;
+            width: 100%;
+        }
+
+        /* Для первых двух рядов карточки занимают всю ширину ячейки */
+        .row .photo-card {
+            width: 100%;
+        }
+
+        /* Для третьего ряда — фиксированная ширина, но с возможностью адаптации.
+           Чтобы карточки не были слишком широкими на больших экранах, 
+           но при этом не ограничены по высоте */
+        .row-third .photo-card {
+            width: 320px;
+            max-width: calc(50% - 0.9rem);
+            flex-shrink: 0;
+        }
+
+        .photo-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 30px -12px rgba(0, 0, 0, 0.15);
+            border-color: #dce5ec;
+        }
+
+        /* Блок изображения — теперь НЕ ограничен квадратом,
+           подстраивается под естественную высоту фото */
+        .image-wrapper {
+            position: relative;
+            width: 100%;
+            background: #f1f5f9;
+            overflow: hidden;
+            cursor: pointer;
+            line-height: 0; /* убирает лишние отступы */
+        }
+
+        /* Само фото — занимает всю ширину, высота автоматическая (оригинальные пропорции) */
+        .image-wrapper img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .photo-card:hover .image-wrapper img {
+            transform: scale(1.02);
+        }
+
+        /* Затемнение и кнопка (появляются при наведении на image-wrapper) */
+        .overlay-btn {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.45);
+            backdrop-filter: blur(2px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.25s ease, visibility 0.25s ease;
+            border-radius: 0;
+        }
+
+        /* Кнопка воспроизведения — стильный круглый элемент */
+        .play-button {
+            background: rgba(255, 255, 255, 0.95);
+            border: none;
+            width: 64px;
+            height: 64px;
+            border-radius: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+            transition: transform 0.2s ease, background 0.2s;
+            color: #1f3b4c;
+        }
+
+        .play-button svg {
+            width: 32px;
+            height: 32px;
+            margin-left: 4px; /* визуальный центрирование иконки play */
+            fill: currentColor;
+        }
+
+        .play-button:hover {
+            background: #ffffff;
+            transform: scale(1.08);
+            color: #e63946;
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Показываем оверлей при наведении на враппер */
+        .image-wrapper:hover .overlay-btn {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Место для надписи под фото */
+        .photo-caption {
+            padding: 1rem 1rem 1.2rem 1rem;
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: #2c3e4e;
+            background: #ffffff;
+            border-top: 1px solid #eff3f8;
+            letter-spacing: 0.2px;
+            word-break: break-word;
+            font-family: 'Montserrat';
+        }
+
+        /* Адаптивность */
+        @media (max-width: 900px) {
+            .row {
+                gap: 1.2rem;
+            }
+            .row-third .photo-card {
+                width: 280px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .row {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1.2rem;
+            }
+            .row-third {
+                gap: 1.2rem;
+            }
+            .row-third .photo-card {
+                width: calc(50% - 0.6rem);
+                max-width: 100%;
+                min-width: 200px;
+            }
+            .gallery-container {
+                padding: 1.5rem 1rem;
+            }
+        }
+
+        @media (max-width: 550px) {
+            .row {
+                grid-template-columns: 1fr;
+                gap: 1.2rem;
+            }
+            .row-third {
+                flex-direction: column;
+                align-items: center;
+            }
+            .row-third .photo-card {
+                width: 100%;
+                max-width: 100%;
+            }
+            .play-button {
+                width: 54px;
+                height: 54px;
+            }
+            .play-button svg {
+                width: 28px;
+                height: 28px;
+            }
+        }
+
+        /* Доп. стили */
+        .note {
+            text-align: center;
+            font-size: 0.8rem;
+            color: #7e8b9c;
+            margin-top: 2rem;
+            border-top: 1px solid #edf2f7;
+            padding-top: 1.5rem;
+        }
+        
+        /* Для очень больших экранов третий ряд не растягивается чрезмерно */
+        @media (min-width: 1400px) {
+            .row-third .photo-card {
+                width: 380px;
+            }
+        }
+        
+        footer {
+        width: 100%;
+            height: 150px;
+            background: #D9D9D9;
+            background: linear-gradient(98deg, #D9D9D9 0%, #D9D9D9 100%);
+            border-radius: 0px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 60px;
+            position: relative;
+            box-shadow: 0 1px 0 rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.02);
+        }
+        
+</style>
+</head>
+<body>
+    <!-- Контейнер хедера 1440px -->
+    <div class="header-container">
+        <header class="header">
+            <ul class="nav-menu">
+                <li class="nav-item" id="nav-bio">
+                    <a href="main1.html" class="nav-link">Главная</a>
+                </li>
+                <li class="nav-item active" id="nav-main">
+                    <a href="Media.html" class="nav-link">Контент</a>
+                </li>
+                <li class="nav-item" id="nav-bio">
+                    <a href="Biography.html" class="nav-link">Биография</a>
+                </li>
+                <li class="nav-item" id="nav-profile">
+                    <a href="Profile.html" class="nav-link">Профиль</a>
+                </li>
+            </ul>
+        </header>
+        <body>
+<div class="gallery-container">
+    <div class="row" id="row1">
+        <!-- Фото 1 -->
+        <div class="photo-card">
+            <div class="image-wrapper" data-url="https://avatars.yandex.net/get-music-content/15401259/3c83318d.a.4733190-2/300x300">
+                <img src="https://avatars.yandex.net/get-music-content/15401259/3c83318d.a.4733190-2/300x300" alt="Пейзаж горы" loading="lazy">
+                <div class="overlay-btn">
+                    <button class="play-button" data-link="https://music.yandex.ru/album/4733190">
+                        <svg viewBox="0 0 24 24" width="32" height="32">
+                            <path d="M8 5v14l11-7z" fill="currentColor"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="photo-caption">Ночь эпохи 2017г. 9 Треков</div>
+        </div>
+        <!-- Фото 2 -->
+        <div class="photo-card">
+            <div class="image-wrapper" data-url="https://avatars.yandex.net/get-music-content/4785246/65bb4a8a.a.6147514-3/300x300">
+                <img src="https://avatars.yandex.net/get-music-content/4785246/65bb4a8a.a.6147514-3/300x300" alt="Озеро и скалы" loading="lazy">
+                <div class="overlay-btn">
+                    <button class="play-button" data-link="https://music.yandex.ru/album/6147514">
+                        <svg viewBox="0 0 24 24" width="32" height="32">
+                            <path d="M8 5v14l11-7z" fill="currentColor"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="photo-caption">Дождь прошёл в парке отдыха 2018г. 12 Треков</div>
+        </div>
+        <!-- Фото 3 -->
+        <div class="photo-card">
+            <div class="image-wrapper" data-url="https://music.yandex.ru/album/12503290">
+                <img src="https://avatars.yandex.net/get-music-content/2386207/b0c0b152.a.12503290-1/300x300" alt="Цветущий сад" loading="lazy">
+                <div class="overlay-btn">
+                    <button class="play-button" data-link="https://music.yandex.ru/album/12503290">
+                        <svg viewBox="0 0 24 24" width="32" height="32">
+                            <path d="M8 5v14l11-7z" fill="currentColor"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="photo-caption">Начало прекрасной дружбы 2020г. 8 Треков</div>
+        </div>
+        <!-- Фото 4 -->
+        <div class="photo-card">
+            <div class="image-wrapper" data-url="https://music.yandex.ru/album/23600004">
+                <img src="https://avatars.yandex.net/get-music-content/6202531/e7d2450d.a.23600004-2/300x300" alt="Ноутбук и кофе" loading="lazy">
+                <div class="overlay-btn">
+                    <button class="play-button" data-link="https://music.yandex.ru/album/23600004">
+                        <svg viewBox="0 0 24 24" width="32" height="32">
+                            <path d="M8 5v14l11-7z" fill="currentColor"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="photo-caption">Улицы мира 2022г. 8 Треков</div>
+        </div>
+    </div>
+
+    <!-- Ряд 2: 4 фото -->
+    <div class="row" id="row2">
+        <!-- Фото 5 -->
+        <div class="photo-card">
+            <div class="image-wrapper" data-url="https://music.yandex.ru/album/31847210">
+                <img src="https://avatars.yandex.net/get-music-content/13449652/ae72c022.a.31847210-2/300x300" alt="Кофейня" loading="lazy">
+                <div class="overlay-btn">
+                    <button class="play-button" data-link="https://music.yandex.ru/album/31847210">
+                        <svg viewBox="0 0 24 24" width="32" height="32">
+                            <path d="M8 5v14l11-7z" fill="currentColor"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="photo-caption">Хрусталик солнца 2024г. 3 Трека</div>
+        </div>
+        <!-- Фото 6 -->
+        <div class="photo-card">
+            <div class="image-wrapper" data-url="https://music.yandex.ru/album/36265298">
+                <img src="https://avatars.yandex.net/get-music-content/15142616/4df06186.a.36265298-1/300x300" alt="Городской закат" loading="lazy">
+                <div class="overlay-btn">
+                    <button class="play-button" data-link="https://music.yandex.ru/album/36265298">
+                        <svg viewBox="0 0 24 24" width="32" height="32">
+                            <path d="M8 5v14l11-7z" fill="currentColor"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="photo-caption">Зелёный луч 2025 г. 15 Треков</div>
+        </div>
+        <!-- Фото 7 -->
+        <div class="photo-card">
+            <div class="image-wrapper" data-url="https://music.yandex.ru/album/24151997">
+                <img src="https://avatars.yandex.net/get-music-content/5314916/e6e3b1d8.a.24151997-1/300x300" alt="Горная река" loading="lazy">
+                <div class="overlay-btn">
+                    <button class="play-button" data-link="https://music.yandex.ru/album/24151997">
+                        <svg viewBox="0 0 24 24" width="32" height="32">
+                            <path d="M8 5v14l11-7z" fill="currentColor"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="photo-caption">Сборник песен 2015г. 15 Треков</div>
+        </div>
+        <div class="photo-card">
+            <div class="image-wrapper" data-url="https://music.yandex.ru/album/14189499">
+                <img src="https://avatars.yandex.net/get-music-content/4399644/1fef6b47.a.14189499-1/300x300" alt="Архитектура" loading="lazy">
+                <div class="overlay-btn">
+                    <button class="play-button" data-link="https://music.yandex.ru/album/14189499">
+                        <svg viewBox="0 0 24 24" width="32" height="32">
+                            <path d="M8 5v14l11-7z" fill="currentColor"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="photo-caption">Современный стиль</div>
+        </div>
+    </div>
+    <div class="row-third" id="row3">
+        <div class="photo-card">
+            <div class="image-wrapper" data-url="https://www.youtube.com/watch?v=bVSJLMkDxbE">
+                <img src="https://i.ytimg.com/vi/bVSJLMkDxbE/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLD1s6iZ_7jgneG1G_tdINWs1ppRsw" alt="Яркая улица" loading="lazy">
+                <div class="overlay-btn">
+                    <button class="play-button" data-link="https://www.youtube.com/watch?v=bVSJLMkDxbE">
+                        <svg viewBox="0 0 24 24" width="32" height="32">
+                            <path d="M8 5v14l11-7z" fill="currentColor"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="photo-caption">SUPERMARIO 2021г. Клип</div>
+        </div>
+        <div class="photo-card">
+            <div class="image-wrapper" data-url="https://music.yandex.ru/album/5387644">
+                <img src="https://i.ytimg.com/vi/Mom4ufheNgc/maxresdefault.jpg" alt="Абстракция" loading="lazy">
+                <div class="overlay-btn">
+                    <button class="play-button" data-link="https://music.yandex.ru/album/5387644">
+                        <svg viewBox="0 0 24 24" width="32" height="32">
+                            <path d="M8 5v14l11-7z" fill="currentColor"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <div class="photo-caption">Креативный кадр</div>
+        </div>
+    </div>
+    
+    <div class="note">
+        🔘 Наведись на любое фото — появится кнопка воспроизведения ▶.<br>
+    </div>
+</div>
+
+<script>
+    (function() {
+        const playButtons = document.querySelectorAll('.play-button');
+        
+        function handlePlayClick(event) {
+            event.stopPropagation();
+            const button = event.currentTarget;
+            let url = button.getAttribute('data-link');
+            if (!url || url === '' || url === '#') {
+                const wrapper = button.closest('.image-wrapper');
+                if (wrapper && wrapper.getAttribute('data-url')) {
+                    url = wrapper.getAttribute('data-url');
+                }
+            }
+
+            if (url && url !== '#' && url.trim() !== '') {
+                window.location.href = url;
+            } else {
+                console.warn('Ссылка не установлена для этой кнопки. Добавьте data-link="ваш_url"');
+                alert('Пожалуйста, укажите ссылку для перехода (атрибут data-link).');
+            }
+        }
+        playButtons.forEach(btn => {
+            btn.addEventListener('click', handlePlayClick);
+        });
+        
+        playButtons.forEach(btn => {
+            if (!btn.getAttribute('data-link') || btn.getAttribute('data-link') === '') {
+                const wrapper = btn.closest('.image-wrapper');
+                if (wrapper && wrapper.getAttribute('data-url')) {
+                    const fallbackUrl = wrapper.getAttribute('data-url');
+                    btn.setAttribute('data-link', fallbackUrl);
+                } else if (!btn.getAttribute('data-link')) {
+                    btn.setAttribute('data-link', '#');
+                }
+            }
+        });
+        
+        const overlays = document.querySelectorAll('.overlay-btn');
+        overlays.forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                if (e.target === overlay || e.target.classList.contains('overlay-btn')) {
+                    e.stopPropagation();
+                }
+            });
+        });
+        
+        console.log('Галерея загружена. Нижний ряд отцентрирован, карточки без ограничения высоты.');
+    })();
+</script>
+    <footer style="background-color: #1a1a1a; padding: 30px 20px; text-align: center; font-family: Arial, sans-serif;">
+        <div style="max-width: 1200px; margin: 0 auto;">
+        <h3 style="color: #fff; margin-bottom: 20px; margin-top: 20px;">Наши площадки</h3>
+        
+        
+        <div style="display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-bottom: 20px;">
+            
+            <a href="https://t.me/s/peremotka_live" target="_blank" style="color: #fff; font-size: 32px; transition: transform 0.2s, color 0.2s; display: inline-block;" 
+               onmouseover="this.style.transform='scale(1.1)'; this.style.color='#26A5E4';" 
+               onmouseout="this.style.transform='scale(1)'; this.style.color='#fff';">
+                <i class="fab fa-telegram"></i>
+            </a>
+            
+            <a href="https://genius.com/artists/Peremotka" target="_blank" style="color: #fff; font-size: 32px; transition: transform 0.2s, color 0.2s; display: inline-block;" 
+               onmouseover="this.style.transform='scale(1.1)'; this.style.color='#F2C94C';" 
+               onmouseout="this.style.transform='scale(1)'; this.style.color='#fff';">
+                <i class="fab fa-soundcloud"></i> 
+            </a>
+            
+            <a href="https://vk.ru/artist/peremotka?ref=search_global_artists" target="_blank" style="color: #fff; font-size: 32px; transition: transform 0.2s, color 0.2s; display: inline-block;" 
+               onmouseover="this.style.transform='scale(1.1)'; this.style.color='#4C8BFF';" 
+               onmouseout="this.style.transform='scale(1)'; this.style.color='#fff';">
+                <i class="fab fa-vk"></i>
+                <span style="font-size: 12px; vertical-align: super;">🎵</span>
+            </a>
+            
+            <a href="https://vk.com/gruppa_peremotka" target="_blank" style="color: #fff; font-size: 32px; transition: transform 0.2s, color 0.2s; display: inline-block;" 
+               onmouseover="this.style.transform='scale(1.1)'; this.style.color='#4C8BFF';" 
+               onmouseout="this.style.transform='scale(1)'; this.style.color='#fff';">
+                <i class="fab fa-vk"></i>
+            </a>
+            
+            <a href="https://music.yandex.ru/artist/5373532" target="_blank" style="color: #fff; font-size: 32px; transition: transform 0.2s, color 0.2s; display: inline-block;" 
+               onmouseover="this.style.transform='scale(1.1)'; this.style.color='#FFCC00';" 
+               onmouseout="this.style.transform='scale(1)'; this.style.color='#fff';">
+                <i class="fab fa-yandex-international"></i>
+            </a>
+            
+            <a href="https://band.link/peremotka_band" target="_blank" style="color: #fff; font-size: 32px; transition: transform 0.2s, color 0.2s; display: inline-block;" 
+               onmouseover="this.style.transform='scale(1.1)';" 
+               onmouseout="this.style.transform='scale(1)';">
+                <i class="fas fa-link"></i> 
+                <span style="font-size: 10px;">Bandlink</span>
+            </a>
+        </div>
+        
+        <p style="color: #777; font-size: 14px;">© 2026 Все права защищены</p>
+    </div>
+</footer>
+</body>
+</html>
